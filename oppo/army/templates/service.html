@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Services{% endblock title %}
+    
+    {% block body %}
+
+    <div class="container bg-grey ">
+        <h4 class="text-success">Our Services</h4>
+        <h1>Creating Sustainable Spaces</h1>
+        <p>
+            Transformin landscapes into eco-conscious havens with sustainable designs and <br>
+            green building practices.
+        </p>
+        <div class="row">  
+            {% for blog in blogs %}
+         
+                <div class="col-sm-12 col-md-6 col-lg-4">
+                    <div class="card">
+                    <a href="{% url 'singlepage' blog.pk %}"> <img src="{{ blog.image.url }}"  class="card-img-top" alt="..."></a>
+                        <div class="card-body">
+                            <h3>{{ blog.title }}</h3>
+                            <p class="card-text">{{ blog.post}}</p>
+                            
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+
+             <!-- <div class="col">
+                <div class="card" >
+                    <img src="{% static 'images/pylon.jpeg' %}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h3>Energy-Efficient construction</h3>
+                        <p class="card-text"> Building with a focus on energy conservation </p>
+                    </div>
+                </div>
+            </div>
+             <div class="col">
+                <div class="card" >
+                    <img src="{% static 'images/celestial.jpeg' %}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h4> incorporating revewable energy sources for sustainable living.</h4>
+                        <p class="card-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+                <div class="row">
+            <div class="col">
+                <div class="card" >
+                    <img src="{% static 'images/water.jpeg' %}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h3>Sustainable architecture</h3>
+                        <p class="card-text">Innovative design solutions for sustainable living spaces</p>
+                    </div>
+                </div>
+            </div>
+             <div class="col">
+                <div class="card" >
+                    <img src="{% static 'images/leave.jpeg' %}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h3>Energy-Efficient construction</h3>
+                        <p class="card-text"> Building with a focus on energy conservation </p>
+                    </div>
+                </div>
+            </div>
+             <div class="col">
+                <div class="card" >
+                    <img src="{% static 'images/code.jpeg' %}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h4> incorporating revewable energy sources for sustainable living.</h4>
+                        <p class="card-text"></p>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </div>
+        
+    {% endblock body %}
+        

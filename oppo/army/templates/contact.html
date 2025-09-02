@@ -1,0 +1,69 @@
+<!-- contact.html -->
+ 
+{% extends "base.html" %}
+{% load static %}
+{% block body %}
+<div class="container">
+<section class="contact-section">
+  <div class="contact-form">
+    <h4 class="green-text">GET IN TOUCH</h4>
+    <h2>Let's build a sustainable future together</h2>
+    <p>Reach out to us today to start your journey towards a greener and more sustainable tomorrow.</p>
+
+
+    <form method="POST">
+      {% csrf_token %}
+      <!-- {{ forms.as_p }} -->
+      <!-- <button type="submit"> Submit</button> -->
+    <!-- </form> -->
+     <!-- <form> -->
+      <label for="name">Name *</label>
+      <input type="text" id="name" placeholder="Jane Smith" class="form-control" required >
+
+      <label for="email">Email address *</label>
+      <input type="email" id="email" placeholder="email@website.com" class="form-control" required>
+
+      <label for="phone">Phone number *</label>
+      <input type="tel" id="phone" placeholder="555-555-5555" class="form-control" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" required class="form-control"></textarea>
+
+      <div class="checkbox">
+        <input type="checkbox" id="consent" required>
+        <label for="consent">I allow this website to store my submission so they can respond to my inquiry. *</label>
+      </div>
+  
+      <button type="submit" class="submit-btn">SUBMIT</button>
+    </form>
+  </div>
+
+  <div class="contact-info">
+    <div class="map-placeholder">
+      <p>    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29206.89900172883!2d-88.2554971!3d43.0116784!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88050802b2c73895%3A0xdecff177f3d62a5d!2sWaukesha%2C%20WI%2053186%2C%20USA!5e0!3m2!1sen!2sus!4v1661011658416!5m2!1sen!2sus"
+      width="500"
+      height="400"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe></p>
+    </div>
+    <div class="info">
+      <p><strong>Get in touch</strong></p>
+        <i class="bi bi-airplane-engines"></i>
+        <a href="mailto:profjabb@yahoo.com">profjabb@yahoo.com</a>
+      <p><strong>Location</strong></p>
+      <p>Waukesha, WI US</p>
+
+      <p><strong>Hours</strong></p>
+      <ul>
+        <li>Monday – Friday: 9:00am – 10:00pm</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+{% endblock %}
+    
